@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="en"><head><script>(function(firebaseConfig, initialAuthToken, appId) {
+        window.__firebase_config = firebaseConfig;
+        window.__initial_auth_token = initialAuthToken;
+        window.__app_id = appId;
+            })("\n{\n  \"apiKey\": \"AIzaSyCqyCcs2R2e7AegGjvFAwG98wlamtbHvZY\",\n  \"authDomain\": \"bard-frontend.firebaseapp.com\",\n  \"projectId\": \"bard-frontend\",\n  \"storageBucket\": \"bard-frontend.firebasestorage.app\",\n  \"messagingSenderId\": \"175205271074\",\n  \"appId\": \"1:175205271074:web:2b7bd4d34d33bf38e6ec7b\"\n}\n","eyJhbGciOiJSUzI1NiIsImtpZCI6IjY0ZjA3ZDcxOTc5ZjQzODI3MjJhOGRmMzQwNzUzY2UwZmVkOThjYTgiLCJ0eXAiOiJKV1QifQ.eyJzdWIiOiJmaXJlYmFzZS1hZG1pbnNkay1mYnN2Y0BiYXJkLWZyb250ZW5kLmlhbS5nc2VydmljZWFjY291bnQuY29tIiwiYXVkIjoiaHR0cHM6Ly9pZGVudGl0eXRvb2xraXQuZ29vZ2xlYXBpcy5jb20vZ29vZ2xlLmlkZW50aXR5LmlkZW50aXR5dG9vbGtpdC52MS5JZGVudGl0eVRvb2xraXQiLCJ1aWQiOiIwNDU1NzYyOTAzMDI3OTIzMTI5NCIsImlzcyI6ImZpcmViYXNlLWFkbWluc2RrLWZic3ZjQGJhcmQtZnJvbnRlbmQuaWFtLmdzZXJ2aWNlYWNjb3VudC5jb20iLCJjbGFpbXMiOnsiYXBwSWQiOiJjX2Q1OTFkMWYyYWQ4YWYyMDRfTXlEaWFyeS5odG1sLTE0NyJ9LCJleHAiOjE3NzEzNTgzNzksImlhdCI6MTc3MTM1NDc3OSwiYWxnIjoiUlMyNTYifQ.BrJFT4hvU5ap-zVb5NQqYqZ4bwmOg5D1dMhSCADulIe62IqeqvTjj1dkX7kbPSonyQ3MQ6R_1Q-694WJF0m_Tb6uyBC0zwUqXmJA9ltghPMSfhrYoKR3sm4KHHJc15THCqZKruqj6C6QLiZEUPxrCHvrZmicOMx-uW21yNWjbO-PX7wCiKFqAcEsqIrHvB1LW7B9yiFV7003FHkzfpzfivVgbcd2SmWZiaV8dA9zX1n5FcK0Oba56v9CTjFKat69slJX-MEvT8oyLEkiSMw7kNYq5eAvBiUAkm7qkq2pZEF9RMF4tF01aVfP4dE0SdfnbQQT32FWCtxTbacCwrLHkA","c_d591d1f2ad8af204_MyDiary.html-147")</script><script>(function(){'use strict';var h=typeof Object.defineProperties=="function"?Object.defineProperty:function(a,b,d){if(a==Array.prototype||a==Object.prototype)return a;a[b]=d.value;return a};function l(a){a=["object"==typeof globalThis&&globalThis,a,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var b=0;b<a.length;++b){var d=a[b];if(d&&d.Math==Math)return d}throw Error("Cannot find global object");}var n=l(this);
+function p(a,b){if(b)a:{var d=n;a=a.split(".");for(var c=0;c<a.length-1;c++){var e=a[c];if(!(e in d))break a;d=d[e]}a=a[a.length-1];c=d[a];b=b(c);b!=c&&b!=null&&h(d,a,{configurable:!0,writable:!0,value:b})}}function r(a){function b(c){return a.next(c)}function d(c){return a.throw(c)}return new Promise(function(c,e){function f(g){g.done?c(g.value):Promise.resolve(g.value).then(b,d).then(f,e)}f(a.next())})}function t(a){return r(a())}
+p("Object.values",function(a){return a?a:function(b){var d=[],c;for(c in b)Object.prototype.hasOwnProperty.call(b,c)&&d.push(b[c]);return d}});p("Array.prototype.includes",function(a){return a?a:function(b,d){var c=this;c instanceof String&&(c=String(c));var e=c.length;d=d||0;for(d<0&&(d=Math.max(d+e,0));d<e;d++){var f=c[d];if(f===b||Object.is(f,b))return!0}return!1}});/*
+
+ MIT License
+
+ Copyright (c) 2017-2023 W.Y.
+
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of this software and associated documentation files (the "Software"), to deal
+ in the Software without restriction, including without limitation the rights
+ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ copies of the Software, and to permit persons to whom the Software is
+ furnished to do so, subject to the following conditions:
+
+ The above copyright notice and this permission notice shall be included in
+ all copies or substantial portions of the Software.
+
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ SOFTWARE.
+
+*/
+function u(a,b){const d=a.style;b.backgroundColor&&(d.backgroundColor=b.backgroundColor);b.width&&(d.width=`${b.width}px`);b.height&&(d.height=`${b.height}px`);const c=b.style;c!=null&&Object.keys(c).forEach(e=>{d[e]=c[e]})};var v=(()=>{let a=0;return()=>{a+=1;return`u${`0000${(Math.random()*1679616<<0).toString(36)}`.slice(-4)}${a}`}})();function w(a){const b=[];for(let d=0,c=a.length;d<c;d++)b.push(a[d]);return b}let x=null;function y(a={}){return x?x:a.l?x=a.l:x=w(window.getComputedStyle(document.documentElement))}function z(a,b){return(a=(a.ownerDocument.defaultView||window).getComputedStyle(a).getPropertyValue(b))?parseFloat(a.replace("px","")):0}
+function A(a,b={}){var d;if(!(d=b.width)){d=z(a,"border-left-width");var c=z(a,"border-right-width");d=a.clientWidth+d+c}(b=b.height)||(b=z(a,"border-top-width"),c=z(a,"border-bottom-width"),b=a.clientHeight+b+c);return{width:d,height:b}}function B(a){return new Promise((b,d)=>{const c=new Image;c.onload=()=>{c.decode().then(()=>{requestAnimationFrame(()=>b(c))})};c.onerror=d;c.crossOrigin="anonymous";c.decoding="async";c.src=a})}
+function C(a){return t(function*(){return Promise.resolve().then(()=>(new XMLSerializer).serializeToString(a)).then(encodeURIComponent).then(b=>`data:image/svg+xml;charset=utf-8,${b}`)})}
+function D(a,b,d){return t(function*(){const c=document.createElementNS("http://www.w3.org/2000/svg","svg"),e=document.createElementNS("http://www.w3.org/2000/svg","foreignObject");c.setAttribute("width",`${b}`);c.setAttribute("height",`${d}`);c.setAttribute("viewBox",`0 0 ${b} ${d}`);e.setAttribute("width","100%");e.setAttribute("height","100%");e.setAttribute("x","0");e.setAttribute("y","0");e.setAttribute("externalResourcesRequired","true");c.appendChild(e);e.appendChild(a);return C(c)})}
+var E=(a,b)=>{if(a instanceof b)return!0;a=Object.getPrototypeOf(a);return a===null?!1:a.constructor.name===b.name||E(a,b)};function F(a,b){return y(b).map(d=>{const c=a.getPropertyValue(d),e=a.getPropertyPriority(d);return`${d}: ${c}${e?" !important":""};`}).join(" ")}
+function G(a,b,d,c){a=window.getComputedStyle(a,d);var e=a.getPropertyValue("content");if(e!==""&&e!=="none"){var f=v();try{b.className=`${b.className} ${f}`}catch(k){return}e=document.createElement("style");var g=e.appendChild;d=`.${f}:${d}`;a.cssText?(c=a.getPropertyValue("content"),c=`${a.cssText} content: '${c.replace(/'|"/g,"")}';`):c=F(a,c);g.call(e,document.createTextNode(`${d}{${c}}`));b.appendChild(e)}};function H(a){return a.search(/^(data:)/)!==-1}function I(a,b,d){return t(function*(){const c=yield fetch(a,b);if(c.status===404)throw Error(`Resource "${c.url}" not found`);const e=yield c.blob();return new Promise((f,g)=>{const k=new FileReader;k.onerror=g;k.onloadend=()=>{try{f(d({o:c,result:k.result}))}catch(m){g(m)}};k.readAsDataURL(e)})})}const J={};function K(a,b,d){let c=a.replace(/\?.*/,"");d&&(c=a);/ttf|otf|eot|woff2?/i.test(c)&&(c=c.replace(/.*\//,""));return b?`[${b}]${c}`:c}
+function L(a,b,d){return t(function*(){const c=K(a,b,d.C);if(J[c]!=null)return J[c];d.u&&(a+=(/\?/.test(a)?"&":"?")+(new Date).getTime());let e;try{const f=yield I(a,d.i,({o:g,result:k})=>{b||(b=g.headers.get("Content-Type")||"");return k.split(/,/)[1]});e=`data:${b};base64,${f}`}catch(f){e=d.B||""}return J[c]=e})};const M={P:"application/font-woff",R:"application/font-woff",N:"application/font-truetype",v:"application/vnd.ms-fontobject",H:"image/png",F:"image/jpeg",D:"image/jpeg",A:"image/gif",M:"image/tiff",L:"image/svg+xml",O:"image/webp"};function N(a){return(a=/\.([^./]*?)$/g.exec(a))?a[1]:""};function O(a){return t(function*(){const b=a.toDataURL();return b==="data:,"?a.cloneNode(!1):B(b)})}function aa(a,b){return t(function*(){if(a.currentSrc){var d=document.createElement("canvas");const c=d.getContext("2d");d.width=a.clientWidth;d.height=a.clientHeight;c==null||c.drawImage(a,0,0,d.width,d.height);d=d.toDataURL();return B(d)}d=a.poster;d=yield L(d,M[N(d).toLowerCase()]||"",b);return B(d)})}
+function ba(a,b){return t(function*(){try{let d;if(a==null?0:(d=a.contentDocument)==null?0:d.body)return yield P(a.contentDocument.body,b,!0)}catch(d){}return a.cloneNode(!1)})}function ca(a,b){return t(function*(){return E(a,HTMLCanvasElement)?O(a):E(a,HTMLVideoElement)?aa(a,b):E(a,HTMLIFrameElement)?ba(a,b):a.cloneNode(a.tagName!=null&&a.tagName.toUpperCase()==="SVG")})}
+function da(a,b,d){return t(function*(){if(b.tagName!=null&&b.tagName.toUpperCase()==="SVG")return b;let c=[];if(a.tagName!=null&&a.tagName.toUpperCase()==="SLOT"&&a.assignedNodes)c=w(a.assignedNodes());else{let e;if(E(a,HTMLIFrameElement)&&((e=a.contentDocument)==null?0:e.body))c=w(a.contentDocument.body.childNodes);else{let f;c=w(((f=a.shadowRoot)!=null?f:a).childNodes)}}if(c.length===0||E(a,HTMLVideoElement))return b;yield c.reduce((e,f)=>e.then(()=>P(f,d)).then(g=>{g&&b.appendChild(g)}),Promise.resolve());
+return b})}function ea(a,b,d){const c=b.style;if(c){var e=window.getComputedStyle(a);e.cssText?(c.cssText=e.cssText,c.transformOrigin=e.transformOrigin):y(d).forEach(f=>{let g=e.getPropertyValue(f);f==="font-size"&&g.endsWith("px")&&(g=`${Math.floor(parseFloat(g.substring(0,g.length-2)))-.1}px`);E(a,HTMLIFrameElement)&&f==="display"&&g==="inline"&&(g="block");f==="d"&&b.getAttribute("d")&&(g=`path(${b.getAttribute("d")})`);c.setProperty(f,g,e.getPropertyPriority(f))})}}
+function fa(a,b){E(a,HTMLSelectElement)&&(b=Array.from(b.children).find(d=>a.value===d.getAttribute("value")))&&b.setAttribute("selected","")}
+function ha(a,b){return t(function*(){var d=a.querySelectorAll?a.querySelectorAll("use"):[];if(d.length===0)return a;var c={};for(var e=0;e<d.length;e++){var f=d[e].getAttribute("xlink:href");if(f){const g=document.querySelector(f);a.querySelector(f)||!g||c[f]||(c[f]=yield P(g,b,!0))}}d=Object.values(c);if(d.length){c=document.createElementNS("http://www.w3.org/1999/xhtml","svg");c.setAttribute("xmlns","http://www.w3.org/1999/xhtml");c.style.position="absolute";c.style.width="0";c.style.height="0";
+c.style.overflow="hidden";c.style.display="none";e=document.createElementNS("http://www.w3.org/1999/xhtml","defs");c.appendChild(e);for(f=0;f<d.length;f++)e.appendChild(d[f]);a.appendChild(c)}return a})}
+function P(a,b,d){return t(function*(){return d||!b.filter||b.filter(a)?Promise.resolve(a).then(c=>ca(c,b)).then(c=>da(a,c,b)).then(c=>{E(c,Element)&&(ea(a,c,b),G(a,c,":before",b),G(a,c,":after",b),E(a,HTMLTextAreaElement)&&(c.textContent=a.value),E(a,HTMLInputElement)&&c.setAttribute("value",a.value),fa(a,c));return c}).then(c=>ha(c,b)):null})};const Q=/url\((['"]?)([^'"]+?)\1\)/g,ia=/url\([^)]+\)\s*format\((["']?)([^"']+)\1\)/g,ja=/src:\s*(?:url\([^)]+\)\s*format\([^)]+\)[,;]\s*)+/g;function ka(a){const b=[];a.replace(Q,(d,c,e)=>{b.push(e);return d});return b.filter(d=>!H(d))}
+function la(a,b,d,c){return t(function*(){try{const e=d?(new URL(b,d||void 0)).toString():b;let f;f=yield L(e,M[N(b).toLowerCase()]||"",c);return a.replace(new RegExp(`(url\\(['"]?)(${b.replace(/([.*+?^${}()|\[\]\/\\])/g,"\\$1")})(['"]?\\))`,"g"),`$1${f}$3`)}catch(e){}return a})}function ma(a,{I:b}){return b?a.replace(ja,d=>{for(;;){const [c,,e]=ia.exec(d)||[],f=c,g=e;if(!g)return"";if(g===b)return`src: ${f};`}}):a}
+function R(a,b,d){return t(function*(){if(a.search(Q)===-1)return a;const c=ma(a,d);return ka(c).reduce((e,f)=>e.then(g=>la(g,f,b,d)),Promise.resolve(c))})};function S(a,b,d){return t(function*(){var c;const e=(c=b.style)==null?void 0:c.getPropertyValue(a);return e?(c=yield R(e,null,d),b.style.setProperty(a,c,b.style.getPropertyPriority(a)),!0):!1})}function na(a,b){return t(function*(){(yield S("background",a,b))||(yield S("background-image",a,b));(yield S("mask",a,b))||(yield S("-webkit-mask",a,b))||(yield S("mask-image",a,b))||(yield S("-webkit-mask-image",a,b))})}
+function oa(a,b){return t(function*(){const d=E(a,HTMLImageElement);if(d&&!H(a.src)||E(a,SVGImageElement)&&!H(a.href.baseVal)){var c=d?a.src:a.href.baseVal,e=yield L(c,M[N(c).toLowerCase()]||"",b);yield new Promise((f,g)=>{a.onload=f;a.onerror=b.m?(...k)=>{try{f(b.m(...k))}catch(m){g(m)}}:g;a.decode&&(a.decode=f);a.loading==="lazy"&&(a.loading="eager");d?(a.srcset="",a.src=e):a.href.baseVal=e})}})}
+function pa(a,b){return t(function*(){const d=w(a.childNodes).map(c=>T(c,b));yield Promise.all(d).then(()=>a)})}function T(a,b){return t(function*(){E(a,Element)&&(yield na(a,b),yield oa(a,b),yield pa(a,b))})};const U={};function V(a){return t(function*(){var b=U[a];if(b!=null)return b;b=yield(yield fetch(a)).text();b={url:a,cssText:b};return U[a]=b})}function W(a,b){return t(function*(){let d=a.cssText;const c=/url\(["']?([^"')]+)["']?\)/g,e=(d.match(/url\([^)]+\)/g)||[]).map(f=>t(function*(){let g=f.replace(c,"$1");g.startsWith("https://")||(g=(new URL(g,a.url)).href);return I(g,b.i,({result:k})=>{d=d.replace(f,`url(${k})`);return[f,k]})}));return Promise.all(e).then(()=>d)})}
+function X(a){if(a==null)return[];const b=[];a=a.replace(/(\/\*[\s\S]*?\*\/)/gi,"");for(var d=RegExp("((@.*?keyframes [\\s\\S]*?){([\\s\\S]*?}\\s*?)})","gi");;){var c=d.exec(a);if(c===null)break;b.push(c[0])}a=a.replace(d,"");d=/@import[\s\S]*?url\([^)]*\)[\s\S]*?;/gi;for(c=RegExp("((\\s*?(?:\\/\\*[\\s\\S]*?\\*\\/)?\\s*?@media[\\s\\S]*?){([\\s\\S]*?)}\\s*?})|(([\\s\\S]*?){([\\s\\S]*?)})","gi");;){let e=d.exec(a);if(e===null)if(e=c.exec(a),e===null)break;else d.lastIndex=c.lastIndex;else c.lastIndex=
+d.lastIndex;b.push(e[0])}return b}
+function qa(a,b){return t(function*(){const d=[],c=[];a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach((f,g)=>{if(f.type===CSSRule.IMPORT_RULE){let k=g+1;f=V(f.href).then(m=>W(m,b)).then(m=>X(m).forEach(q=>{try{e.insertRule(q,q.startsWith("@import")?k+=1:e.cssRules.length)}catch(Da){}})).catch(()=>{});c.push(f)}})}catch(f){const g=a.find(k=>k.href==null)||document.styleSheets[0];e.href!=null&&c.push(V(e.href).then(k=>W(k,b)).then(k=>X(k).forEach(m=>{g.insertRule(m,g.cssRules.length)})).catch(()=>
+{}))}});return Promise.all(c).then(()=>{a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach(f=>{d.push(f)})}catch(f){}});return d})})}function ra(a){return a.filter(b=>b.type===CSSRule.FONT_FACE_RULE).filter(b=>b.style.getPropertyValue("src").search(Q)!==-1)}function sa(a,b){return t(function*(){if(a.ownerDocument==null)throw Error("Provided element is not within a Document");var d=w(a.ownerDocument.styleSheets);d=yield qa(d,b);return ra(d)})}
+function ta(a){function b(c){(c.style.fontFamily||getComputedStyle(c).fontFamily).split(",").forEach(e=>{d.add(e.trim().replace(/["']/g,""))});Array.from(c.children).forEach(e=>{e instanceof HTMLElement&&b(e)})}const d=new Set;b(a);return d}function ua(a,b){return t(function*(){const d=yield sa(a,b),c=ta(a);return(yield Promise.all(d.filter(e=>c.has(e.style.fontFamily.trim().replace(/["']/g,""))).map(e=>R(e.cssText,e.parentStyleSheet?e.parentStyleSheet.href:null,b)))).join("\n")})}
+function va(a,b){return t(function*(){const d=b.j!=null?b.j:b.K?null:yield ua(a,b);if(d){const c=document.createElement("style");c.appendChild(document.createTextNode(d));a.firstChild?a.insertBefore(c,a.firstChild):a.appendChild(c)}})};function wa(a,b={}){return t(function*(){const {width:d,height:c}=A(a,b),e=yield P(a,b,!0);yield va(e,b);yield T(e,b);u(e,b);return yield D(e,d,c)})}
+function xa(a,b={}){return t(function*(){const {width:d,height:c}=A(a,b);var e=yield wa(a,b);e=yield B(e);const f=document.createElement("canvas"),g=f.getContext("2d"),k=b.G||window.devicePixelRatio||1,m=b.h||d,q=b.g||c;f.width=m*k;f.height=q*k;!b.J&&(f.width>16384||f.height>16384)&&(f.width>16384&&f.height>16384?f.width>f.height?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384):f.width>16384?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=
+16384));f.style.width=`${m}`;f.style.height=`${q}`;b.backgroundColor&&(g.fillStyle=b.backgroundColor,g.fillRect(0,0,f.width,f.height));g.drawImage(e,0,0,f.width,f.height);return f})}function ya(a,b={}){return t(function*(){return(yield xa(a,b)).toDataURL()})};const za=["gemini.google.com","corp.google.com","proxy.googlers.com"];function Y(){return document.body.querySelectorAll('[class*="animate"]').length>0}function Z(a){return t(function*(){try{return yield ya(a,{h:a.offsetWidth,g:a.offsetHeight})}catch(d){var b=a.offsetHeight;const c=document.createElement("canvas");c.width=a.offsetWidth;c.height=b;return c.toDataURL("image/png")}})}
+function Aa(){return t(function*(){const a=document.body.offsetWidth,b=document.body.offsetHeight,d=document.body.cloneNode(!0);d.querySelectorAll('[class*="animate"]').forEach(c=>{c.classList.remove(...Array.from(c.classList).filter(e=>e.startsWith("animate")))});d.style.width=`${a}px`;d.style.height=`${b}px`;return d})}
+function Ba(a){return t(function*(){let b=document.body;if(Y()){var d=yield Aa();b=d;document.body.appendChild(d)}d=yield Z(b);Y()&&document.body.removeChild(b);window.parent.postMessage({type:"SEND_SCREENSHOT",image:d,topOffset:document.documentElement.scrollTop},a.origin)})}function Ca(a){return t(function*(){const b={type:"SEND_SCREENSHOT_FOR_DATA_VISUALIZATION",image:yield Z(document.body),topOffset:0};window.parent.postMessage(b,a.origin)})}
+window.addEventListener("message",a=>t(function*(){if(za.some(d=>a.origin.includes(d))){var b=a.data;b&&(b.type==="MAKE_SCREENSHOT"&&(yield Ba(a)),b.type==="MAKE_SCREENSHOT_FOR_DATA_VISUALIZATION"&&(yield Ca(a)))}}));
+})();</script><script>(function() {
+  // Ensure this script is executed only once
+  if (window.firebaseAuthBridgeScriptLoaded) {
+    return;
+  }
+  window.firebaseAuthBridgeScriptLoaded = true;
+
+  let nextTokenPromiseId = 0;
+
+  // Stores { resolve, reject } for ongoing token requests
+  const pendingTokenPromises = {};
+
+  // Listen for messages from the Host Application
+  window.addEventListener('message', function(event) {
+
+    const messageData = event.data;
+
+  if (messageData && messageData.type === 'RESOLVE_NEW_FIREBASE_TOKEN') {
+      const { success, token, error, promiseId } = messageData ?? {};
+      if (pendingTokenPromises[promiseId]) {
+        if (success) {
+          pendingTokenPromises[promiseId].resolve(token);
+        } else {
+          pendingTokenPromises[promiseId].reject(new Error(error || 'Token refresh failed from host.'));
+        }
+        delete pendingTokenPromises[promiseId];
+      }
+    }
+  });
+
+  // Expose a function for the Generated App to request a new Firebase token
+  window.requestNewFirebaseToken = function() {
+    const currentPromiseId = nextTokenPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingTokenPromises[currentPromiseId] = { resolve, reject };
+    });
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({
+        type: 'REQUEST_NEW_FIREBASE_TOKEN',
+        promiseId: currentPromiseId
+      }, '*');
+    } else {
+      pendingTokenPromises[currentPromiseId].reject(new Error('No parent window to request token from.'));
+      delete pendingTokenPromises[currentPromiseId];
+    }
+    return promise;
+  };
+})();</script><script>
+let realOriginalGetUserMedia = null;
+if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+  realOriginalGetUserMedia = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+}
+
+(function() {
+  if (navigator.mediaDevices && navigator.mediaDevices.__proto__) {
+    try {
+      Object.defineProperty(navigator.mediaDevices.__proto__, 'getUserMedia', {
+        get: function() {
+          return undefined; // Or throw an error
+        },
+        configurable: false
+      });
+    } catch (error) {
+      console.error("Error defining prototype getter:", error);
+    }
+  }
+})();
+
+(function() {
+  const pendingMediaResolvers = {};
+  let nextMediaPromiseId = 0;
+
+  function requestMediaPermissions(constraints) {
+    const mediaPromiseId = nextMediaPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingMediaResolvers[mediaPromiseId] = (granted) => {
+        delete pendingMediaResolvers[mediaPromiseId];
+        resolve(granted);
+      };
+    });
+
+    window.parent.postMessage({
+      type: 'requestMediaPermission',
+      constraints: constraints,
+      promiseId: mediaPromiseId,
+    }, '*');
+
+    return promise;
+  }
+
+  let originalGetUserMedia = realOriginalGetUserMedia;
+
+  function interceptGetUserMedia() {
+    if (navigator.mediaDevices) {
+      Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
+        value: function(constraints) {
+          return requestMediaPermissions(constraints).then((granted) => {
+            if (granted) {
+              if (originalGetUserMedia) {
+                return originalGetUserMedia(constraints);
+              } else {
+                throw new Error("Original getUserMedia not available.");
+              }
+            } else {
+              throw new DOMException('Permission denied', 'NotAllowedError');
+            }
+          });
+        },
+        writable: false,
+        configurable: false
+      });
+    }
+  }
+
+  interceptGetUserMedia();
+
+  const observer = new MutationObserver(function(mutationsList, observer) {
+    for (const mutation of mutationsList) {
+      if (mutation.type === 'reconfigured' && mutation.name === 'getUserMedia' && mutation.object === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'attributes' && mutation.attributeName === 'getUserMedia' && mutation.target === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'childList' && mutation.addedNodes) {
+        mutation.addedNodes.forEach(node => {
+          if (node === navigator.mediaDevices) {
+            interceptGetUserMedia();
+          }
+        });
+      }
+    }
+  });
+
+  function interceptSpeechRecognition() {
+    if (!window.SpeechRecognition && !window.webkitSpeechRecognition) {
+      return;
+    }
+
+    const OriginalSpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    const SpeechRecognitionWrapper = function(...args) {
+      const recognizer = new OriginalSpeechRecognition(...args);
+      const originalStart = recognizer.start.bind(recognizer);
+
+      recognizer.start = function() {
+        requestMediaPermissions({ audio: true }).then(granted => {
+          if (granted) {
+            originalStart();
+          } else {
+            const errorEvent = new SpeechRecognitionErrorEvent('error');
+            errorEvent.error = 'not-allowed'; // This is the standard error for permission denial.
+            recognizer.dispatchEvent(errorEvent);
+          }
+        });
+      };
+
+      return recognizer;
+    };
+
+    SpeechRecognitionWrapper.prototype = OriginalSpeechRecognition.prototype;
+    SpeechRecognitionWrapper.prototype.constructor = SpeechRecognitionWrapper;
+
+    if (window.SpeechRecognition) {
+      window.SpeechRecognition = SpeechRecognitionWrapper;
+    }
+    if (window.webkitSpeechRecognition) {
+      window.webkitSpeechRecognition = SpeechRecognitionWrapper;
+    }
+  }
+
+  interceptSpeechRecognition();
+
+  window.addEventListener('message', function(event) {
+    if (event.data) {
+      if (event.data.type === 'resolveMediaPermission') {
+        const { promiseId, granted } = event.data;
+        if (pendingMediaResolvers[promiseId]) {
+          pendingMediaResolvers[promiseId](granted);
+        }
+      }
+    }
+  });
+
+})();</script><script>((function(modelInformation) {
+  const originalFetch = window.fetch;
+  // TODO: b/421908508 - Move these out of the script and match all generative AI model calls.
+  let googleLlmBaseApiUrls = [
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':streamGenerateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageEditModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageTransformModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.ttsModelName + ':generateContent',
+  ];
+  modelInformation.deprecatedTextModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+    );
+  });
+  modelInformation.deprecatedImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predict',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predictLongRunning',
+    );
+  });
+
+  const pendingFetchResolvers = {};
+  let nextPromiseId = 0;
+
+  function handleStringInput(input, optionsArgument) {
+    const actualUrl = input;
+    const fetchCallArgs = [actualUrl, optionsArgument];
+    const effectiveOptions = optionsArgument || {};
+    const bodyForApiKeyCheck = effectiveOptions.body;
+    const bodyForPostMessage = effectiveOptions.body;
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  function handleRequestInput(input, optionsArgument) {
+    const actualUrl = input.url;
+    const fetchCallArgs = [input, optionsArgument];
+    const effectiveOptions = { method: input.method, headers: new Headers(input.headers) };
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (optionsArgument) {
+      if (optionsArgument.method) effectiveOptions.method = optionsArgument.method;
+      if (optionsArgument.headers) effectiveOptions.headers = new Headers(optionsArgument.headers);
+      if ('body' in optionsArgument) {
+        bodyForApiKeyCheck = optionsArgument.body;
+        bodyForPostMessage = optionsArgument.body;
+      } else {
+        bodyForApiKeyCheck = undefined;
+        bodyForPostMessage = input.body;
+      }
+    } else {
+      bodyForApiKeyCheck = undefined;
+      bodyForPostMessage = input.body;
+    }
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  window.fetch = function(input, optionsArgument) {
+    let actualUrl;
+    let fetchCallArgs;
+    let effectiveOptions = {};
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (typeof input === 'string') {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleStringInput(input, optionsArgument));
+    } else if (input instanceof Request) {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleRequestInput(input, optionsArgument));
+    } else {
+      return originalFetch.apply(window, [input, optionsArgument]);
+    }
+
+    effectiveOptions.method = effectiveOptions.method || 'GET';
+    if (!effectiveOptions.headers) {
+      effectiveOptions.headers = new Headers();
+    }
+
+
+    if (typeof actualUrl === 'string' && googleLlmBaseApiUrls.some((url) => actualUrl.startsWith(url))) {
+      let apiKeyIsNull = true;
+
+      const regex = new RegExp("models/([^:]+)");
+      const modelNameMatch = actualUrl.match(regex);
+      const modelName = modelNameMatch ? modelNameMatch[1] : 'unspecified';
+
+
+      try {
+        const urlObject = new URL(actualUrl);  // Use URL object for robust parsing
+        const apiKeyParam = urlObject.searchParams.get('key');
+        if (apiKeyParam) {
+          apiKeyIsNull = false;
+        }
+      } catch (e) {
+        // Continue checks even if URL parsing fails
+      }
+
+      if (apiKeyIsNull && effectiveOptions.headers) {
+        const h = new Headers(effectiveOptions.headers);
+        const apiKeyHeaderValue = h.get('X-API-Key') || h.get('x-api-key');
+        if (apiKeyHeaderValue) {
+          apiKeyIsNull = false;
+          return originalFetch.apply(window, fetchCallArgs);
+        }
+      }
+
+      if (apiKeyIsNull && effectiveOptions.method && ['POST', 'PUT', 'PATCH'].includes(effectiveOptions.method.toUpperCase()) && typeof bodyForApiKeyCheck === 'string') {
+        try {
+          const bodyData = JSON.parse(bodyForApiKeyCheck);
+          if (bodyData && bodyData.apiKey) {
+            apiKeyIsNull = false;
+            return originalFetch.apply(window, fetchCallArgs);
+          }
+        } catch (e) {
+          // Ignore JSON parsing errors
+        }
+      }
+
+      if(apiKeyIsNull) {
+        const promiseId = nextPromiseId++;
+        const promise = new Promise((resolve) => {
+          pendingFetchResolvers[promiseId] = (resolvedResponse) => {
+            delete pendingFetchResolvers[promiseId];
+            resolve(resolvedResponse);
+          };
+        });
+
+        let serializedBodyForPostMessage;
+        if (typeof bodyForPostMessage === 'string' || bodyForPostMessage == null) {
+            serializedBodyForPostMessage = bodyForPostMessage;
+        } else if (bodyForPostMessage instanceof ReadableStream) {
+            serializedBodyForPostMessage = null;
+        } else {
+            try {
+                serializedBodyForPostMessage = JSON.stringify(bodyForPostMessage);
+            } catch (e) {
+                serializedBodyForPostMessage = null;
+            }
+        }
+
+        const messageOptions = {
+            method: effectiveOptions.method,
+            headers: Object.fromEntries(new Headers(effectiveOptions.headers).entries()),
+            body: serializedBodyForPostMessage
+        };
+
+        window.parent.postMessage({
+          type: 'requestFetch',
+          url: actualUrl,
+          modelName: modelName,
+          options: messageOptions,
+          promiseId: promiseId,
+        }, '*');
+
+        return promise;
+      }
+      return originalFetch.apply(window, fetchCallArgs);
+    }
+    return originalFetch.apply(window, fetchCallArgs);
+  };
+
+  window.addEventListener('message', function(event) {
+    if (event.data && event.data.type === 'resolveFetch') {
+      const { promiseId, response } = event.data;
+      if (pendingFetchResolvers[promiseId]) {
+        try {
+          const reconstructedResponse = new Response(response.body, {
+            status: response.status,
+            statusText: response.statusText,
+            headers: new Headers(response.headers),
+          });
+          pendingFetchResolvers[promiseId](reconstructedResponse);
+        } catch (error) {
+          pendingFetchResolvers[promiseId](new Response(null, { status: 500, statusText: "Interceptor Response Reconstruction Error" }));
+        }
+      }
+    }
+  });
+
+}))({"textModelName":"gemini-2.5-flash-preview-09-2025","imageModelName":"imagen-4.0-generate-001","imageEditModelName":"gemini-2.5-flash-image-preview","imageTransformModelName":"gemini-3-pro-image-preview-11-2025","videoModelName":"veo-2.0-generate-001","ttsModelName":"gemini-2.5-flash-preview-tts","deprecatedTextModelNames":["gemini-2.0-flash","gemini-2.5-flash-preview-04-17","gemini-2.5-flash-preview-05-20"],"deprecatedImageModelNames":["imagen-3.0-generate-001","imagen-3.0-generate-002"]})</script><script>(function(){'use strict';function a(){window.parent.postMessage({type:"interaction"},"*")}window.addEventListener("click",a,{capture:!0,passive:!0});window.addEventListener("touchstart",a,{capture:!0,passive:!0});window.addEventListener("keydown",a,{capture:!0,passive:!0});}).call(this);
+</script><script>(function() {
+  const originalConsoleLog = console.log;
+  const originalConsoleError = console.error;
+
+    /**
+   * Normalizes an error event or a promise rejection reason into a structured error object.
+   * @param {*} errorEventOrReason The error object or reason.
+   * @return {object} Structured error data { message, name, stack }.
+   */
+  function getErrorObject(errorEventOrReason) {
+    if (errorEventOrReason instanceof Error) {
+      return {
+        message: errorEventOrReason.message,
+        name: errorEventOrReason.name,
+        stack: errorEventOrReason.stack,
+      };
+    }
+    // Fallback for non-Error objects.
+    try {
+      return {
+        message: JSON.stringify(errorEventOrReason),
+        name: 'UnknownErrorType',
+        stack: null,
+      };
+    } catch (e) {
+      return {
+        message: String(errorEventOrReason),
+        name: 'UnknownErrorTypeNonStringifiable',
+        stack: null,
+      };
+    }
+  }
+
+  /**
+   * Converts an array of arguments (from log/error) into a single string.
+   * Handles Error objects specially to include their message and stack.
+   * @param {Array<*>} args - Arguments passed to console methods.
+   * @return {string} A string representation of the arguments.
+   */
+  function stringifyArgs(args) {
+    return args
+      .map((arg) => {
+        if (arg instanceof Error) {
+          const {message, stack} = arg;
+          return `Error: ${message}${stack ? ('\nStack: ' + stack) : ''}`;
+        }
+        if (typeof arg === 'object' && arg !== null) {
+          try {
+            return JSON.stringify(arg);
+          } catch (error) {
+            return '[Circular Object]';
+          }
+        } else {
+          return String(arg);
+        }
+      })
+      .join(' ');
+  }
+
+  console.log = function(...args) {
+    const logString = stringifyArgs(args);
+    window.parent.postMessage({ type: 'log', message: logString }, '*');
+    originalConsoleLog.apply(console, args);
+  };
+
+  console.error = function(...args) {
+    let errorData;
+    if (args.length > 0 && args[0] instanceof Error) {
+      const err = args[0];
+      // If the first arg is an Error, capture its details.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        ...getErrorObject(err),
+        rawArgsString: stringifyArgs(args.slice(1)),
+        timestamp: new Date().toISOString(),
+      };
+    } else {
+      // If not an Error object, treat all args as a general error message.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        message: stringifyArgs(args),
+        name: 'ConsoleLoggedError',
+        stack: null,
+        timestamp: new Date().toISOString(),
+      };
+    }
+    window.parent.postMessage(errorData, '*');
+    originalConsoleError.apply(console, args);
+  };
+
+  // Listen for global unhandled synchronous errors.
+  window.addEventListener('error', function(event) {
+    const errorDetails = event.error ? getErrorObject(event.error) : {
+      message: event.message,
+      name: 'GlobalError',
+      stack: null,
+      filename: event.filename,
+      lineno: event.lineno,
+      colno: event.colno,
+    };
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'global',
+      ...errorDetails,
+      message: errorDetails.message || event.message,
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+  // Listen for unhandled promise rejections (asynchronous errors).
+  window.addEventListener('unhandledrejection', function(event) {
+    const errorDetails = getErrorObject(event.reason);
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'unhandledrejection',
+      ...errorDetails,
+      message: errorDetails.message || 'Unhandled Promise Rejection',
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+})();</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Diary</title>
+    <!-- HTML2PDF Library for PDF Generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" crossorigin="anonymous"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&amp;family=Open+Sans:wght@400;600;700&amp;family=Dancing+Script:wght@700&amp;family=Patrick+Hand&amp;display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --header-red: #d32f2f;
+            --sidebar-bg: #2d323e;
+            --sidebar-hover: #3a4150;
+            --sidebar-active: #2389d7;
+            --paper-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            --bg-color: #e6cfa3;
+            --bg-image: url('https://www.transparenttextures.com/patterns/wood-pattern.png');
+            --text-color: #1a237e;
+            --paper-bg: #ffffff;
+            --meta-color: #666;
+            --border-color: #eee;
+        }
+
+        body.dark-theme {
+            --header-red: #1a1a1a;
+            --sidebar-bg: #000000;
+            --sidebar-hover: #333;
+            --bg-color: #121212;
+            --bg-image: none;
+            --text-color: #aeb9e6;
+            --paper-bg: #1e1e1e;
+            --paper-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            --meta-color: #aaa;
+            --border-color: #444;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            height: 100vh;
+            display: flex;
+            overflow: hidden;
+            background-color: var(--bg-color);
+            background-image: var(--bg-image);
+            color: var(--text-color);
+            transition: background 0.3s, color 0.3s;
+        }
+
+        /* --- SIDEBAR --- */
+        .sidebar {
+            width: 200px;
+            background-color: var(--sidebar-bg);
+            color: #b0b3b8;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid #1a1d24;
+            z-index: 100;
+            transition: width 0.3s ease, padding 0.3s ease; /* Smooth toggle animation */
+            overflow: hidden; /* Hides content when width is 0 */
+            white-space: nowrap; /* Prevents text wrap during animation */
+        }
+
+        /* HIDDEN SIDEBAR STATE */
+        body.hide-sidebar .sidebar {
+            width: 0;
+            border-right: none;
+        }
+
+        .journal-header {
+            padding: 15px;
+            color: white;
+            font-weight: 700;
+            border-bottom: 1px solid #3a4150;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+        }
+        
+        .settings-icon { cursor: pointer; transition: transform 0.3s; }
+        .settings-icon:hover { transform: rotate(90deg); color: white; }
+
+        .search-box { padding: 10px; border-bottom: 1px solid #3a4150; }
+        .search-input {
+            width: 100%; background: rgba(255,255,255,0.1); border: none;
+            border-radius: 4px; padding: 6px 10px; color: white; font-size: 12px;
+        }
+        .search-input:focus { outline: none; background: rgba(255,255,255,0.2); }
+
+        .new-entry-btn {
+            background-color: var(--sidebar-active);
+            color: white; padding: 10px 15px; margin: 0;
+            display: flex; align-items: center; font-weight: 600;
+            font-size: 13px; cursor: pointer; transition: 0.2s;
+        }
+        .new-entry-btn:hover { background-color: #1b74b8; }
+        .new-entry-btn i { margin-right: 10px; }
+
+        .sidebar-menu { border-bottom: 1px solid #3a4150; }
+        .menu-item {
+            padding: 10px 15px; color: #d1d2d4; font-size: 12px;
+            cursor: pointer; display: flex; align-items: center; transition: 0.2s;
+        }
+        .menu-item:hover { background-color: var(--sidebar-hover); }
+        .menu-item.active { background-color: #353b48; border-left: 3px solid var(--sidebar-active); }
+        .menu-item i { width: 20px; margin-right: 10px; }
+
+        .drive-btn { color: #fff; background: rgba(255, 255, 255, 0.05); }
+        .drive-btn:hover { background: rgba(255, 255, 255, 0.1); color: #4285F4; }
+        
+        .pdf-btn { color: #e74c3c; font-weight: bold; }
+        .pdf-btn:hover { color: white; background: #e74c3c; }
+
+        .dark-mode-btn { color: #f1c40f; } 
+        .notebook-btn { color: #2ecc71; }
+
+        .entry-list { flex: 1; overflow-y: auto; background: rgba(0,0,0,0.2); }
+        .saved-entry {
+            padding: 10px 15px; border-bottom: 1px solid rgba(255,255,255,0.05);
+            cursor: pointer; transition: 0.2s;
+        }
+        .saved-entry:hover { background-color: var(--sidebar-hover); }
+        .saved-entry.active { background-color: rgba(255,255,255,0.05); border-left: 3px solid #2ecc71; }
+        .saved-entry h4 { color: white; font-size: 13px; font-weight: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; justify-content: space-between;}
+        .saved-entry p { color: #888; font-size: 10px; margin-top: 3px; }
+        .delete-btn { float: right; color: #e74c3c; display: none; }
+        .saved-entry:hover .delete-btn { display: inline; }
+        
+        /* --- SIDEBAR FOOTER --- */
+        .sidebar-footer {
+            padding: 15px;
+            text-align: center;
+            font-size: 11px;
+            color: #666;
+            border-top: 1px solid #3a4150;
+            background-color: rgba(0,0,0,0.1);
+        }
+
+        /* --- MAIN CONTENT --- */
+        .main-content {
+            flex: 1; display: flex; flex-direction: column; position: relative; overflow: hidden;
+        }
+
+        .header {
+            height: 50px; background-color: var(--header-red); display: flex;
+            align-items: center; justify-content: space-between; padding: 0 15px;
+            color: white; box-shadow: 0 2px 5px rgba(0,0,0,0.2); z-index: 10;
+            transition: background 0.3s;
+        }
+        /* Toggle Button Cursor */
+        .header .fa-bars { cursor: pointer; padding: 10px; }
+        
+        .logo { font-family: 'Brush Script MT', cursive; font-size: 28px; }
+
+        .paper-area {
+            flex: 1; display: flex; justify-content: center; overflow-y: auto; padding: 40px 0;
+        }
+
+        .paper {
+            width: 95%; max-width: 950px; min-height: 900px;
+            background: var(--paper-bg); box-shadow: var(--paper-shadow);
+            padding: 50px 60px; position: relative; border-radius: 2px;
+            display: flex; flex-direction: column; transition: background 0.3s;
+        }
+
+        /* --- NOTEBOOK THEME STYLES --- */
+        body.notebook-theme .paper {
+            background-color: #fdfdfd;
+            background-image: 
+                linear-gradient(90deg, transparent 79px, #ff9999 79px, #ff9999 81px, transparent 81px),
+                repeating-linear-gradient(transparent 0px, transparent 29px, #9ec2e6 29px, #9ec2e6 30px);
+            background-size: 100% 100%, 100% 30px;
+            padding-left: 90px; padding-right: 40px; line-height: 30px; 
+        }
+        body.notebook-theme .paper::before {
+            content: ''; position: absolute; top: 0; left: 15px; width: 25px; height: 100%;
+            background-image: radial-gradient(circle at center, #333 30%, transparent 35%);
+            background-size: 100% 30px; background-repeat: repeat-y; opacity: 0.8;
+        }
+        body.notebook-theme .entry-body {
+            line-height: 30px !important; font-size: 20px;
+            font-family: 'Patrick Hand', cursive !important; padding-top: 2px; color: #2c3e50;
+        }
+        body.notebook-theme .entry-title { font-family: 'Patrick Hand', cursive; color: #c0392b; }
+
+        /* --- STYLISH DATE BANNER (FIXED) --- */
+        .date-banner {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white; padding: 15px 25px; border-radius: 10px;
+            margin-bottom: 25px; display: flex; align-items: center;
+            justify-content: space-between; box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: relative; cursor: pointer; user-select: none;
+        }
+        .date-left { display: flex; flex-direction: column; pointer-events: none; }
+        .date-day { font-size: 24px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; }
+        .date-full { font-size: 14px; opacity: 0.9; }
+        .date-icon { font-size: 30px; opacity: 0.8; pointer-events: none; }
+        
+        #datePicker {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            opacity: 0; cursor: pointer; z-index: 20; display: block;
+        }
+
+        /* --- EDITOR LAYOUT --- */
+        .editor-container { display: flex; flex: 1; gap: 20px; }
+        .text-area-wrapper { flex: 1; display: flex; flex-direction: column; }
+        
+        .image-sidebar-wrapper {
+            width: 130px; border-left: 2px dashed var(--border-color);
+            padding-left: 15px; display: flex; flex-direction: column;
+        }
+
+        .image-sidebar-title {
+            font-size: 11px; color: #999; text-transform: uppercase;
+            font-weight: bold; margin-bottom: 10px; text-align: center;
+        }
+
+        .img-preview-box {
+            width: 100%; margin-bottom: 15px; position: relative;
+            border: 1px solid var(--border-color); padding: 3px; background: var(--paper-bg);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05); border-radius: 4px;
+            transition: transform 0.2s;
+        }
+        .img-preview-box:hover { transform: scale(1.02); }
+        .img-preview-box img { width: 100%; height: auto; display: block; border-radius: 2px; }
+        .img-delete {
+            position: absolute; top: -5px; right: -5px; background: red;
+            color: white; border-radius: 50%; width: 16px; height: 16px;
+            text-align: center; line-height: 16px; font-size: 10px;
+            cursor: pointer; display: none;
+        }
+        .img-preview-box:hover .img-delete { display: block; }
+
+        /* --- EDITOR ELEMENTS --- */
+        .save-bar { position: absolute; top: 20px; right: 60px; text-align: right; font-size: 13px; color: var(--meta-color); }
+        .action-link { color: var(--sidebar-active); cursor: pointer; text-decoration: none; margin-left: 15px; font-weight: bold; }
+        .action-link:hover { text-decoration: underline; }
+        
+        .blue-icon {
+            position: absolute; left: -20px; top: 130px; width: 40px; height: 40px;
+            background: var(--sidebar-active); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: white; box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .entry-title {
+            width: 100%; border: none; background: transparent;
+            font-family: 'Lora', serif; font-size: 32px; color: var(--text-color);
+            outline: none; margin-top: 10px; margin-bottom: 10px; font-weight: bold;
+        }
+        .entry-title::placeholder { color: #ccc; font-weight: normal; }
+
+        .meta-row {
+            display: flex; align-items: center; justify-content: space-between;
+            border-bottom: 1px solid var(--border-color);
+            padding: 8px 0; margin-bottom: 25px; color: var(--meta-color); font-size: 13px;
+        }
+        
+        .toolbar { display: flex; align-items: center; gap: 15px; }
+        .toolbar i { cursor: pointer; color: #888; transition: 0.2s; position: relative; }
+        .toolbar i:hover { color: var(--text-color); transform: scale(1.1); }
+        
+        .popup-menu {
+            position: absolute; top: 30px; left: -50px;
+            background: var(--paper-bg); border: 1px solid var(--border-color);
+            padding: 8px; border-radius: 5px; display: none; gap: 8px; z-index: 20;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2); white-space: nowrap;
+        }
+        .toolbar i:hover .popup-menu, .popup-menu:hover { display: flex; }
+        
+        .tool-btn { 
+            cursor: pointer; padding: 4px 8px; border-radius: 4px;
+            background: rgba(0,0,0,0.05); font-size: 12px; color: var(--text-color);
+        }
+        .tool-btn:hover { background: var(--sidebar-active); color: white; }
+
+        .tags-display { font-size: 12px; color: #3498db; margin-right: 10px; }
+
+        .entry-body {
+            width: 100%; flex: 1; border: none; outline: none; background: transparent;
+            font-family: 'Lora', serif; font-size: 22px; line-height: 2.0;
+            color: var(--text-color); min-height: 500px;
+            white-space: pre-wrap; overflow-x: hidden;
+        }
+        .entry-body:empty:before { content: attr(placeholder); color: #ccc; font-style: italic; display: block; font-size: 18px; }
+        
+        .word-count { font-size: 11px; color: #888; margin-top: 5px;}
+
+        /* --- MODAL --- */
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 1000; justify-content: center; align-items: center; }
+        .modal-box { background: white; width: 450px; border-radius: 8px; overflow: hidden; animation: slideDown 0.3s ease; }
+        @keyframes slideDown { from { transform: translateY(-50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .modal-header { background: #1e5799; color: white; padding: 15px 20px; font-weight: bold; display: flex; justify-content: space-between; align-items: center; }
+        .modal-close { cursor: pointer; }
+        .modal-body { padding: 20px; }
+        .form-group { margin-bottom: 15px; }
+        .form-input { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; }
+        .modal-footer { padding: 15px 20px; background: #f9f9f9; text-align: right; }
+        .btn-save-settings { background: #2389d7; color: white; border: none; padding: 8px 15px; border-radius: 4px; cursor: pointer; }
+
+        /* --- PDF PRINT STYLE --- */
+        #pdf-container { position: absolute; left: -9999px; top: 0; width: 800px; }
+        .pdf-page { width: 800px; min-height: 1100px; background-color: #dff0bd; padding: 40px; position: relative; box-sizing: border-box; font-family: 'Comic Sans MS', sans-serif; page-break-after: always; overflow: hidden; }
+        .pdf-inner-paper { background: white; border-radius: 20px; width: 100%; height: 100%; min-height: 980px; padding: 30px 40px; position: relative; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .pdf-lines { background-image: repeating-linear-gradient(white 0px, white 29px, #a2d2ff 30px); line-height: 30px; padding-top: 10px; min-height: 850px; font-size: 18px; color: #333; font-family: 'Lora', serif; }
+        .pdf-lines img { max-width: 40%; display: inline-block; margin: 10px; border: 2px solid #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.2); vertical-align: middle; }
+        .deco { position: absolute; font-size: 24px; z-index: 5; }
+        .star-1 { top: 15px; left: 15px; color: #27ae60; font-size: 30px; } 
+        .star-2 { top: 60px; left: 10px; color: #f39c12; font-size: 20px; }
+        .star-3 { bottom: 100px; right: 20px; color: #2980b9; font-size: 25px; }
+        .star-4 { bottom: 50px; right: 10px; color: #e74c3c; font-size: 20px; }
+        .star-5 { top: 200px; left: 5px; color: #8e44ad; font-size: 18px; }
+        .star-6 { bottom: 200px; right: 5px; color: #f1c40f; font-size: 22px; }
+        .deco-pencil { top: 10px; right: 20px; font-size: 50px; transform: rotate(45deg); }
+        .deco-bird { bottom: 10px; left: 20px; font-size: 60px; }
+        .pdf-date-header { text-align: center; font-family: 'Dancing Script', cursive; font-size: 42px; color: #2c3e50; margin-bottom: 20px; position: relative; z-index: 10; }
+        .side-dots { position: absolute; left: 15px; top: 100px; display: flex; flex-direction: column; gap: 20px; }
+        .dot { width: 10px; height: 10px; border-radius: 50%; }
+
+    </style>
+</head>
+<body id="body" class="hide-sidebar">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <div class="journal-header">
+            <span id="uiJournalName">MY JOURNAL</span>
+            <i class="fas fa-cog settings-icon" onclick="openSettings()" title="Settings"></i>
+        </div>
+        
+        <div class="search-box">
+            <input type="text" id="searchInput" class="search-input" placeholder="Search..." oninput="filterEntries()">
+        </div>
+
+        <div class="new-entry-btn" onclick="createNewEntry()">
+            <i class="fas fa-plus-circle"></i> New Entry
+        </div>
+
+        <div class="sidebar-menu">
+            <div class="menu-item active">
+                <i class="fas fa-list"></i> All Entries
+            </div>
+            
+            <div class="menu-item pdf-btn" onclick="exportPDF()">
+                <i class="fas fa-file-pdf"></i> Save as PDF
+            </div>
+
+            <div class="menu-item drive-btn" onclick="saveToDrive()">
+                <i class="fab fa-google-drive"></i> Save to Drive
+            </div>
+            <div class="menu-item dark-mode-btn" onclick="toggleDarkMode()">
+                <i class="fas fa-moon" id="darkModeIcon"></i> <span id="darkModeText">Dark Mode</span>
+            </div>
+            
+            <div class="menu-item notebook-btn" onclick="toggleNotebookTheme()">
+                <i class="fas fa-book-open"></i> <span id="notebookText">Notebook Theme</span>
+            </div>
+        </div>
+
+        <div class="entry-list" id="entryList"></div>
+        
+        <!-- SIDEBAR FOOTER -->
+        <div class="sidebar-footer">Builder by Rasel Mia</div>
+    </div>
+
+    <!-- MAIN AREA -->
+    <div class="main-content">
+        <div class="header">
+            <!-- HAMBURGER MENU WITH ONCLICK ACTION -->
+            <div><i class="fas fa-bars" onclick="toggleSidebar()"></i></div>
+            
+            <div class="logo" id="uiBrandName">penzu</div>
+            <div style="font-size: 12px;">
+                <span id="uiOwnerName">RASEL</span> 
+                <i class="fas fa-caret-down"></i>
+            </div>
+        </div>
+
+        <div class="paper-area">
+            <div class="paper">
+                <div class="blue-icon"><i class="fas fa-pen-nib"></i></div>
+
+                <div class="save-bar">
+                    <span class="action-link" onclick="savePortableHtml()"><i class="fas fa-file-export"></i> Save Portable</span>
+                    <span class="status-msg" id="saveStatus">New Entry</span>
+                </div>
+
+                <!-- DATE BANNER -->
+                <div class="date-banner">
+                    <div class="date-left">
+                        <span class="date-day" id="bannerDay">Wednesday</span>
+                        <span class="date-full" id="bannerDate">February 18, 2026</span>
+                    </div>
+                    <i class="far fa-calendar-alt date-icon"></i>
+                    
+                    <!-- Full Cover Input -->
+                    <input type="date" id="datePicker" onchange="changeDate(this)">
+                </div>
+
+                <input type="text" id="entryTitle" class="entry-title" placeholder="Entry Title" oninput="handleInput()">
+                
+                <div class="meta-row">
+                    <div class="word-count" id="wordCount">0 words</div>
+
+                    <div class="toolbar">
+                        <i class="far fa-smile" title="Mood">
+                            <div class="popup-menu">
+                                <span class="mood-option" onclick="setMood('😊')">😊</span>
+                                <span class="mood-option" onclick="setMood('😔')">😔</span>
+                                <span class="mood-option" onclick="setMood('😡')">😡</span>
+                                <span class="mood-option" onclick="setMood('😴')">😴</span>
+                                <span class="mood-option" onclick="setMood('🎉')">🎉</span>
+                            </div>
+                        </i>
+                        <span id="currentMoodDisplay" style="margin-right:5px;"></span>
+
+                        <i class="fas fa-tag" title="Add Tag" onclick="addTagPrompt()"></i>
+                        <span id="tagsDisplay" class="tags-display"></span>
+
+                        <i class="fas fa-image" onclick="document.getElementById('imageUpload').click()" title="Insert Image"></i>
+                        
+                        <i class="fas fa-font" title="Format Text">
+                            <div class="popup-menu">
+                                <span class="tool-btn" onclick="formatDoc('bold')"><b>B</b></span>
+                                <span class="tool-btn" onclick="formatDoc('italic')"><i>I</i></span>
+                                <span class="tool-btn" onclick="formatDoc('underline')"><u>U</u></span>
+                                <span class="tool-btn" onclick="formatDoc('insertUnorderedList')"><i class="fas fa-list-ul"></i></span>
+                            </div>
+                        </i>
+                    </div>
+                </div>
+
+                <div class="editor-container">
+                    <div class="text-area-wrapper">
+                        <div id="entryBody" class="entry-body" contenteditable="true" placeholder="Start writing here..." oninput="handleInput()"></div>
+                    </div>
+                    <div class="image-sidebar-wrapper">
+                        <div class="image-sidebar-title"><i class="fas fa-images"></i> Photos</div>
+                        <div id="imageGalleryBox"></div>
+                    </div>
+                </div>
+            
+            </div>
+        </div>
+    </div>
+
+    <div id="pdf-container"></div>
+
+    <input type="file" id="imageUpload" accept="image/*" style="display: none;" onchange="insertImage(this)">
+
+    <div id="settingsModal" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-header">
+                <span>Journal Settings</span>
+                <span class="modal-close" onclick="closeSettings()">×</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-group"><label>Journal Name</label><input type="text" id="setJournalName" class="form-input"></div>
+                <div class="form-group"><label>Brand Name</label><input type="text" id="setBrandName" class="form-input"></div>
+                <div class="form-group"><label>Owner Name</label><input type="text" id="setOwnerName" class="form-input"></div>
+            </div>
+            <div class="modal-footer"><button class="btn-save-settings" onclick="saveSettings()">Save Changes</button></div>
+        </div>
+    </div>
+
+    <script>
+        /*__BAKED_DATA_START__*/
+        window.bakedData = []; 
+        localStorage.setItem('myDiarySettings', '{"journalName":"MY JOURNAL","brandName":"penzu","ownerName":"RASEL","darkMode":false,"notebookMode":false}'); 
+        /*__BAKED_DATA_END__*/
+
+        // --- GLOBAL STATE ---
+        let appSettings = { journalName: 'MY JOURNAL', brandName: 'penzu', ownerName: 'RASEL', darkMode: false, notebookMode: false };
+        let entries = [];
+        let currentId = null;
+        let currentMood = "";
+        let currentTags = [];
+        let currentDateStr = "";
+
+        // --- INIT ---
+        window.onload = function() {
+            const savedSettings = localStorage.getItem('myDiarySettings');
+            if (savedSettings) appSettings = JSON.parse(savedSettings);
+            applySettings();
+            if(appSettings.darkMode) document.body.classList.add('dark-theme');
+            if(appSettings.notebookMode) document.body.classList.add('notebook-theme');
+
+            updateDateDisplay(new Date());
+            if (window.bakedData && Array.isArray(window.bakedData) && window.bakedData.length > 0) {
+                entries = window.bakedData;
+                localStorage.setItem('myDiaryEntries', JSON.stringify(entries));
+            } else {
+                const savedData = localStorage.getItem('myDiaryEntries');
+                if (savedData) entries = JSON.parse(savedData);
+            }
+            
+            renderSidebar();
+            if (entries.length > 0) loadEntry(entries[0].id);
+            else createNewEntry();
+        };
+
+        // --- SIDEBAR TOGGLE ---
+        function toggleSidebar() {
+            document.body.classList.toggle('hide-sidebar');
+        }
+
+        // --- CORE FEATURES ---
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-theme');
+            appSettings.darkMode = document.body.classList.contains('dark-theme');
+            const icon = document.getElementById('darkModeIcon');
+            const text = document.getElementById('darkModeText');
+            if(appSettings.darkMode) { icon.className = "fas fa-sun"; text.innerText = "Light Mode"; } 
+            else { icon.className = "fas fa-moon"; text.innerText = "Dark Mode"; }
+            localStorage.setItem('myDiarySettings', JSON.stringify(appSettings));
+        }
+
+        function toggleNotebookTheme() {
+            document.body.classList.toggle('notebook-theme');
+            appSettings.notebookMode = document.body.classList.contains('notebook-theme');
+            const btnText = document.getElementById('notebookText');
+            if(appSettings.notebookMode) { btnText.innerText = "Normal Theme"; }
+            else { btnText.innerText = "Notebook Theme"; }
+            localStorage.setItem('myDiarySettings', JSON.stringify(appSettings));
+        }
+
+        function filterEntries() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const list = document.getElementById('entryList');
+            list.innerHTML = '';
+            
+            entries.forEach(entry => {
+                const titleMatch = (entry.title || '').toLowerCase().includes(query);
+                const bodyMatch = (entry.body || '').toLowerCase().includes(query);
+                const tagsMatch = (entry.tags || []).some(t => t.toLowerCase().includes(query));
+                
+                if (titleMatch || bodyMatch || tagsMatch) {
+                    const div = document.createElement('div');
+                    div.className = `saved-entry ${entry.id === currentId ? 'active' : ''}`;
+                    div.onclick = () => loadEntry(entry.id);
+                    const moodIcon = entry.mood ? `<span class="mood-icon-small">${entry.mood}</span>` : '';
+                    div.innerHTML = `<h4><span>${entry.title || '(No Title)'}</span> ${moodIcon}</h4><p>${entry.date}</p><i class="fas fa-trash delete-btn" onclick="deleteEntry(event, ${entry.id})"></i>`;
+                    list.appendChild(div);
+                }
+            });
+        }
+
+        function formatDoc(cmd, value=null) {
+            document.execCommand(cmd, false, value);
+            document.getElementById('entryBody').focus();
+            handleInput();
+        }
+
+        function setMood(mood) {
+            currentMood = mood;
+            document.getElementById('currentMoodDisplay').innerText = mood;
+            handleInput();
+        }
+
+        function addTagPrompt() {
+            const tag = prompt("Enter a tag:");
+            if(tag) {
+                if(!currentTags.includes(tag)) {
+                    currentTags.push(tag);
+                    renderTags();
+                    handleInput();
+                }
+            }
+        }
+
+        function renderTags() {
+            document.getElementById('tagsDisplay').innerHTML = currentTags.map(t => `#${t}`).join(' ');
+        }
+
+        function updateWordCount() {
+            const text = document.getElementById('entryBody').innerText || "";
+            const words = text.trim().length === 0 ? 0 : text.trim().split(/\s+/).length;
+            document.getElementById('wordCount').innerText = `${words} words`;
+        }
+
+        function handleInput() {
+            const title = document.getElementById('entryTitle').value;
+            const body = document.getElementById('entryBody').innerHTML;
+            const status = document.getElementById('saveStatus');
+            updateWordCount();
+            status.innerText = "Saving...";
+            
+            if (!currentId) {
+                currentId = Date.now();
+                entries.unshift({ id: currentId, title: title, body: body, date: currentDateStr, images: [], mood: currentMood, tags: currentTags });
+            } else {
+                const index = entries.findIndex(e => e.id === currentId);
+                if (index !== -1) {
+                    entries[index].title = title;
+                    entries[index].body = body;
+                    entries[index].date = currentDateStr;
+                    entries[index].mood = currentMood;
+                    entries[index].tags = currentTags;
+                    const item = entries.splice(index, 1)[0];
+                    entries.unshift(item);
+                }
+            }
+            try {
+                localStorage.setItem('myDiaryEntries', JSON.stringify(entries));
+                if(document.getElementById('searchInput').value) filterEntries(); else renderSidebar();
+                setTimeout(() => { status.innerText = "Saved"; }, 1000);
+            } catch (e) { status.innerText = "Full!"; }
+        }
+
+        function renderSidebar() {
+            if(document.getElementById('searchInput').value) { filterEntries(); return; }
+            const list = document.getElementById('entryList');
+            list.innerHTML = '';
+            entries.forEach(entry => {
+                const div = document.createElement('div');
+                div.className = `saved-entry ${entry.id === currentId ? 'active' : ''}`;
+                div.onclick = () => loadEntry(entry.id);
+                const moodIcon = entry.mood ? `<span class="mood-icon-small">${entry.mood}</span>` : '';
+                div.innerHTML = `<h4><span>${entry.title || '(No Title)'}</span>${moodIcon}</h4><p>${entry.date}</p><i class="fas fa-trash delete-btn" onclick="deleteEntry(event, ${entry.id})"></i>`;
+                list.appendChild(div);
+            });
+        }
+
+        function loadEntry(id) {
+            currentId = id;
+            const entry = entries.find(e => e.id === id);
+            if (entry) {
+                document.getElementById('entryTitle').value = entry.title;
+                document.getElementById('entryBody').innerHTML = entry.body;
+                
+                currentDateStr = entry.date;
+                const d = new Date(currentDateStr);
+                if(isNaN(d.getTime())) {
+                     document.getElementById('bannerDay').innerText = "ENTRY";
+                     document.getElementById('bannerDate').innerText = currentDateStr;
+                } else {
+                    updateDateDisplay(d);
+                }
+
+                currentMood = entry.mood || "";
+                document.getElementById('currentMoodDisplay').innerText = currentMood;
+                currentTags = entry.tags || [];
+                renderTags();
+                
+                const gallery = document.getElementById('imageGalleryBox');
+                gallery.innerHTML = '';
+                if(entry.images && Array.isArray(entry.images)) {
+                    entry.images.forEach((imgData, index) => addImageToSidebarDOM(imgData, index));
+                }
+                updateWordCount();
+                renderSidebar();
+                document.getElementById('saveStatus').innerText = "Loaded";
+            }
+        }
+
+        function createNewEntry() {
+            currentId = null;
+            currentMood = "";
+            currentTags = [];
+            document.getElementById('entryTitle').value = "";
+            document.getElementById('entryBody').innerHTML = "";
+            document.getElementById('imageGalleryBox').innerHTML = "";
+            document.getElementById('currentMoodDisplay').innerText = "";
+            document.getElementById('tagsDisplay').innerText = "";
+            updateDateDisplay(new Date());
+            updateWordCount();
+            renderSidebar();
+            document.getElementById('saveStatus').innerText = "New Entry";
+        }
+
+        function updateDateDisplay(dateObj) {
+            const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+            const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+            const dayName = days[dateObj.getDay()];
+            const monthName = months[dateObj.getMonth()];
+            const dayNum = dateObj.getDate();
+            const year = dateObj.getFullYear();
+            
+            document.getElementById('bannerDay').innerText = dayName;
+            document.getElementById('bannerDate').innerText = `${monthName} ${dayNum}, ${year}`;
+            currentDateStr = dateObj.toLocaleDateString();
+
+            const mm = String(dateObj.getMonth() + 1).padStart(2, '0');
+            const dd = String(dateObj.getDate()).padStart(2, '0');
+            document.getElementById('datePicker').value = `${year}-${mm}-${dd}`;
+        }
+        
+        function changeDate(input) {
+            if (!input.value) return;
+            const parts = input.value.split('-');
+            const newDate = new Date(parts[0], parts[1]-1, parts[2]);
+            updateDateDisplay(newDate);
+            handleInput();
+        }
+
+        function insertImage(input) {
+            const file = input.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const imgData = e.target.result;
+                if(!currentId) handleInput(); 
+                const entry = entries.find(e => e.id === currentId);
+                if(entry) {
+                    if(!entry.images) entry.images = [];
+                    entry.images.push(imgData);
+                    addImageToSidebarDOM(imgData, entry.images.length - 1);
+                    handleInput();
+                }
+            };
+            reader.readAsDataURL(file);
+            input.value = '';
+        }
+        function addImageToSidebarDOM(src, index) {
+            const gallery = document.getElementById('imageGalleryBox');
+            const div = document.createElement('div');
+            div.className = 'img-preview-box';
+            div.innerHTML = `<img src="${src}"><div class="img-delete" onclick="removeImage(${index})">×</div>`;
+            gallery.appendChild(div);
+        }
+        function removeImage(index) {
+            if(!currentId) return;
+            const entry = entries.find(e => e.id === currentId);
+            if(entry && entry.images && confirm("Remove image?")) {
+                entry.images.splice(index, 1);
+                loadEntry(currentId);
+                handleInput();
+            }
+        }
+        function deleteEntry(e, id) {
+            e.stopPropagation();
+            if(confirm("Delete entry?")) {
+                entries = entries.filter(item => item.id !== id);
+                localStorage.setItem('myDiaryEntries', JSON.stringify(entries));
+                if(currentId === id) createNewEntry();
+                renderSidebar();
+            }
+        }
+
+        function applySettings() {
+            document.getElementById('uiJournalName').innerText = appSettings.journalName;
+            document.getElementById('uiBrandName').innerText = appSettings.brandName;
+            document.getElementById('uiOwnerName').innerText = appSettings.ownerName;
+            document.getElementById('setJournalName').value = appSettings.journalName;
+            document.getElementById('setBrandName').value = appSettings.brandName;
+            document.getElementById('setOwnerName').value = appSettings.ownerName;
+            if(appSettings.darkMode) {
+                document.getElementById('darkModeIcon').className = "fas fa-sun";
+                document.getElementById('darkModeText').innerText = "Light Mode";
+            }
+            if(appSettings.notebookMode) {
+                document.getElementById('notebookText').innerText = "Normal Theme";
+            }
+        }
+        function saveSettings() {
+            appSettings.journalName = document.getElementById('setJournalName').value;
+            appSettings.brandName = document.getElementById('setBrandName').value;
+            appSettings.ownerName = document.getElementById('setOwnerName').value;
+            localStorage.setItem('myDiarySettings', JSON.stringify(appSettings));
+            applySettings();
+            closeSettings();
+        }
+        function openSettings() { document.getElementById('settingsModal').style.display = 'flex'; }
+        function closeSettings() { document.getElementById('settingsModal').style.display = 'none'; }
+
+        function savePortableHtml() {
+            const dataJson = JSON.stringify(entries);
+            const settingsJson = JSON.stringify(appSettings);
+            let htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+            const regex = /(\/\*__BAKED_DATA_START__\*\/)([\s\S]*?)(\/\*__BAKED_DATA_END__\*\/)/;
+            const replacement = `$1\n        window.bakedData = ${dataJson}; \n        localStorage.setItem('myDiarySettings', '${settingsJson}'); \n        $3`;
+            htmlContent = htmlContent.replace(regex, replacement);
+            const blob = new Blob([htmlContent], {type: "text/html"});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `MyDiary_Professional_${new Date().toISOString().slice(0,10)}.html`;
+            document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+            return true;
+        }
+        function saveToDrive() {
+            if(savePortableHtml()) {
+                setTimeout(() => { window.open('https://drive.google.com/drive/u/0/my-drive', '_blank'); alert("File Downloaded. Please upload to Drive."); }, 1000);
+            }
+        }
+        function exportPDF() {
+            if(entries.length === 0) { alert("No entries to export!"); return; }
+            const container = document.getElementById('pdf-container');
+            container.innerHTML = ''; 
+            entries.forEach(entry => {
+                const page = document.createElement('div');
+                page.className = 'pdf-page';
+                let imagesHTML = '';
+                if(entry.images && entry.images.length > 0) {
+                    entry.images.forEach(src => { imagesHTML += `<img src="${src}">`; });
+                }
+                let dotsHTML = '';
+                const colors = ['#e74c3c', '#3498db', '#f1c40f', '#2ecc71', '#9b59b6'];
+                for(let i=0; i<15; i++) { dotsHTML += `<div class="dot" style="background-color: ${colors[i % colors.length]}"></div>`; }
+                page.innerHTML = `
+                    <div class="deco star-1">★</div><div class="deco star-2">★</div><div class="deco star-3">★</div><div class="deco star-4">★</div><div class="deco star-5">★</div><div class="deco star-6">★</div><div class="deco deco-pencil">✏️</div><div class="deco deco-bird">🦜</div><div class="side-dots">${dotsHTML}</div>
+                    <div class="pdf-inner-paper">
+                        <div class="pdf-date-header">${entry.date}</div>
+                        <div class="pdf-lines"><strong>${entry.title || ''}</strong><br>${entry.body}<div>${imagesHTML}</div></div>
+                    </div>
+                `;
+                container.appendChild(page);
+            });
+            const opt = { margin: 0, filename: `MyDiary_Cute_${new Date().toISOString().slice(0,10)}.pdf`, image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2, useCORS: true }, jsPDF: { unit: 'px', format: [800, 1150], orientation: 'portrait' } };
+            alert("Creating cute PDF... Please wait.");
+            html2pdf().from(container).set(opt).save();
+        }
+    </script>
+
+</body></html>
